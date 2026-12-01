@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { useStore } from "./lib/store";
 import { isDue } from "./lib/srs";
+import { applyTheme } from "./lib/theme";
 import type { Route } from "./routes";
 import { Icon } from "./components/ui";
 import Library from "./views/Library";
@@ -10,6 +11,7 @@ import Review from "./views/Review";
 import Folders from "./views/Folders";
 import Circles from "./views/Circles";
 import Stats from "./views/Stats";
+import Appearance from "./views/Appearance";
 import SettingsPanel from "./views/Settings";
 
 export default function App() {
@@ -20,12 +22,16 @@ export default function App() {
   const dueCount = state.memos.filter((memo) => isDue(memo)).length;
   const mastered = state.memos.filter((memo) => memo.mastery >= 90).length;
 
+  // Apply the saved palette before the browser paints, so a custom theme never flashes.
+  useLayoutEffect(() => {
+    applyTheme(state.settings.theme);
+  }, [state.settings.theme]);
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
   }, [route]);
 
-  const activeKey =
-    route.name === "practice" || route.name === "edit" ? "library" : route.name;
+  const activeKey = route.name === "practice" || route.name === "edit" ? "library" : route.name;
 
   const nav = [
     { key: "library", label: "Library", icon: "library" as const, count: state.memos.length },
@@ -33,6 +39,7 @@ export default function App() {
     { key: "folders", label: "Folders", icon: "folder" as const, count: state.folders.length },
     { key: "circles", label: "Circles", icon: "users" as const, count: state.circles.length },
     { key: "stats", label: "Progress", icon: "chart" as const, count: null },
+    { key: "appearance", label: "Appearance", icon: "sparkle" as const, count: null },
   ];
 
   return (
@@ -81,6 +88,17 @@ export default function App() {
         )}
 
         <footer className="sidebar-foot">
+          <a
+            className="donate-btn"
+            href="https://buymeacoffee.com/ac1dst4r"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Donate to the cause"
+            title="Donate to the cause"
+          >
+            <Icon name="coffee" size={15} />
+            <span>Donate to the cause</span>
+          </a>
           <div className="free-note">
             <Icon name="sparkle" size={15} />
             <span>Every premium feature is on. No card, ever.</span>
@@ -101,6 +119,7 @@ export default function App() {
         {route.name === "folders" && <Folders navigate={setRoute} />}
         {route.name === "circles" && <Circles navigate={setRoute} id={route.id} />}
         {route.name === "stats" && <Stats navigate={setRoute} />}
+        {route.name === "appearance" && <Appearance />}
       </main>
 
       {settingsOpen && <SettingsPanel onClose={() => setSettingsOpen(false)} />}

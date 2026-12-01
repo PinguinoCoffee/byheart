@@ -4,6 +4,7 @@ export type Route =
   | { name: "folders" }
   | { name: "circles"; id?: string }
   | { name: "stats" }
+  | { name: "appearance" }
   | { name: "practice"; id: string }
   | { name: "edit"; id?: string };
 

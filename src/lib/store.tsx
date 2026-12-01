@@ -20,6 +20,7 @@ import type {
 import { memoMastery, nextStep, dueFor, todayISO } from "./srs";
 import { splitIntoParts, countWords } from "./text";
 import { LIBRARY } from "./library";
+import { DEFAULT_THEME, type Theme } from "./theme";
 
 const STORAGE_KEY = "byheart.free.v1";
 const FOLDER_COLORS = ["#b4452c", "#3f6b53", "#8a6a2f", "#4a5d8a", "#7a4a72", "#2f6f6b"];
@@ -69,6 +70,7 @@ type StoreValue = {
   joinCircle: (circle: Omit<Circle, "createdAt">, texts: Array<{ title: string; text: string }>) => void;
   recordSession: (input: SessionInput) => SessionResult | null;
   updateSettings: (patch: Partial<Settings>) => void;
+  setTheme: (patch: Partial<Theme>) => void;
   exportJSON: () => string;
   importJSON: (json: string) => { ok: boolean; message: string };
   resetAll: () => void;
@@ -129,7 +131,13 @@ function seedState(): AppState {
     folders: [],
     circles: [],
     sessions: [],
-    settings: { voiceURI: null, rate: 0.95, backupAt: null, displayName: "You" },
+    settings: {
+      voiceURI: null,
+      rate: 0.95,
+      backupAt: null,
+      displayName: "You",
+      theme: DEFAULT_THEME,
+    },
   };
 }
 
@@ -151,6 +159,10 @@ function load(): AppState {
         backupAt: null,
         displayName: "You",
         ...(parsed.settings as Partial<Settings>),
+        theme: {
+          ...DEFAULT_THEME,
+          ...((parsed.settings as Partial<Settings> | undefined)?.theme ?? {}),
+        },
       },
     };
   } catch {
@@ -467,6 +479,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setState((prev) => ({ ...prev, settings: { ...prev.settings, ...patch } }));
   }, []);
 
+  const setTheme = useCallback((patch: Partial<Theme>) => {
+    setState((prev) => ({
+      ...prev,
+      settings: { ...prev.settings, theme: { ...prev.settings.theme, ...patch } },
+    }));
+  }, []);
+
   const exportJSON = useCallback(() => JSON.stringify(stateRef.current, null, 2), []);
 
   const importJSON = useCallback((json: string) => {
@@ -514,6 +533,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     joinCircle,
     recordSession,
     updateSettings,
+    setTheme,
     exportJSON,
     importJSON,
     resetAll,

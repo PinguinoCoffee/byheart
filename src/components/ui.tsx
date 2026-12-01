@@ -18,7 +18,8 @@ type IconName =
   | "sparkle"
   | "copy"
   | "star"
-  | "speaker";
+  | "speaker"
+  | "coffee";
 
 const PATHS: Record<IconName, string> = {
   plus: "M12 5v14M5 12h14",
@@ -39,6 +40,7 @@ const PATHS: Record<IconName, string> = {
   copy: "M9 9V5.5A1.5 1.5 0 0 1 10.5 4h8A1.5 1.5 0 0 1 20 5.5v8a1.5 1.5 0 0 1-1.5 1.5H15M4 10.5A1.5 1.5 0 0 1 5.5 9h8A1.5 1.5 0 0 1 15 10.5v8a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 4 18.5z",
   star: "M12 3.5l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 10l6.1-.9z",
   speaker: "M4 9.5h3L12 5v14L7 14.5H4zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12",
+  coffee: "M4 8h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM16 9h2.4a2.6 2.6 0 0 1 0 5H16M6.5 4.4c.8.7.8 1.3 0 2M10.5 4.4c.8.7.8 1.3 0 2",
 };
 
 export function Icon({
@@ -85,11 +87,25 @@ export function Ring({
   const radius = (size - stroke) / 2;
   const circumference = 2 * Math.PI * radius;
   const clamped = Math.max(0, Math.min(100, value));
-  const color = clamped >= 90 ? "#3f6b53" : clamped >= 60 ? "#8a6a2f" : clamped > 0 ? "#b4452c" : "#cfc4b1";
+  const color =
+    clamped >= 90
+      ? "var(--sage)"
+      : clamped >= 60
+        ? "var(--gold)"
+        : clamped > 0
+          ? "var(--accent)"
+          : "var(--line-strong)";
   return (
     <div className="ring" style={{ width: size, height: size }}>
       <svg width={size} height={size}>
-        <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="#ece3d4" strokeWidth={stroke} />
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          fill="none"
+          stroke="var(--ring-track)"
+          strokeWidth={stroke}
+        />
         <circle
           cx={size / 2}
           cy={size / 2}

@@ -62,6 +62,7 @@ export type Settings = {
   rate: number;
   backupAt: string | null;
   displayName: string;
+  theme: { surface: string; accent: string; font: "literary" | "modern" | "humanist" | "grotesque" | "mono" | "system" };
 };
 
 export type AppState = {
