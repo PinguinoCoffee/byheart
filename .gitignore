@@ -1,0 +1,5 @@
+node_modules/
+dist/
+public/pdf.worker.min.mjs
+.freebuff/
+.DS_Store

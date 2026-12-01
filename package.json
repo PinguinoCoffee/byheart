@@ -1,0 +1,23 @@
+{
+  "name": "by-heart-free",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "bun run server.ts",
+    "build": "tsc --noEmit && rm -rf dist && bun build ./index.html --outdir dist --minify && bun run copy:worker",
+    "copy:worker": "mkdir -p public dist && cp node_modules/pdfjs-dist/build/pdf.worker.min.mjs public/pdf.worker.min.mjs && cp node_modules/pdfjs-dist/build/pdf.worker.min.mjs dist/pdf.worker.min.mjs && touch dist/.nojekyll",
+    "typecheck": "tsc --noEmit",
+    "postinstall": "bun run copy:worker"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^5.4.54",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "typescript": "^5.6.3"
+  }
+}
