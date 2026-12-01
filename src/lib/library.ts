@@ -21,6 +21,25 @@ So long as men can breathe or eyes can see,
 So long lives this, and this gives life to thee.`,
   },
   {
+    title: "Sonnet 119",
+    category: "Poem",
+    note: "Shakespeare, 1609 · 14 lines",
+    text: `What potions have I drunk of Siren tears,
+Distill'd from limbecks foul as hell within,
+Applying fears to hopes and hopes to fears,
+Still losing when I saw myself to win!
+What wretched errors hath my heart committed,
+Whilst it hath thought itself so blessed never!
+How have mine eyes out of their spheres been fitted
+In the distraction of this madding fever!
+O benefit of ill! now I find true
+That better is by evil still made better;
+And ruin'd love, when it is built anew,
+Grows fairer than at first, more strong, far greater.
+So I return rebuked to my content
+And gain by ills thrice more than I have spent.`,
+  },
+  {
     title: "The Road Not Taken",
     category: "Poem",
     note: "Robert Frost, 1916 · 20 lines",
